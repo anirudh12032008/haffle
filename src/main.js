@@ -2,6 +2,7 @@ import './style.css';
 import Phaser from 'phaser';
 import BootScene from './scenes/BootScene.js';
 import HomeScene from './scenes/HomeScene.js';
+import GameScene from './scenes/GameScene.js';
 
 // this is my first time using Phaser so I am using the official docs to write this and then later edit if needed!!
 
@@ -17,7 +18,7 @@ const config = {
         mode: Phaser.Scale.FIT,
         autoCenter: Phaser.Scale.CENTER_BOTH,
     },
-    scene: [BootScene, HomeScene],
+    scene: [BootScene, HomeScene, GameScene],
 };
 
 new Phaser.Game(config);

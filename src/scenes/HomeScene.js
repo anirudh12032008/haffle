@@ -43,13 +43,7 @@ export default class HomeScene extends Phaser.Scene {
         // btns
         this.createMenuButton(width/2, 350, 'Play', () => {
             console.log('Play button clicked');
-            this.openOverlay(
-                'Play',
-
-                // TODO: PUT INSTURCTIONS HERE
-
-                'instructions :pf:', null
-            );
+            this.scene.start('GameScene');
         });
         this.createMenuButton(width/2, 450, 'How to Play', () => {
             console.log('How to Play button clicked');
