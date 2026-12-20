@@ -21,7 +21,7 @@ export default class GameScene extends Phaser.Scene {
             this.movesText = this.add.text(32, 24, 'MOVES: 0', {
                 fontFamily: 'monospace',
                 fontSize: '24px',
-                color: '#f8fafc',
+                color: '#f8fafc', 
             });
             const home = this.add.text(width - 32, 24, 'HOME', {
                 fontFamily: 'monospace',
@@ -70,6 +70,13 @@ export default class GameScene extends Phaser.Scene {
 
                     rect.on('pointerdown', () => {
                         this.toggleCross(r, c);
+                    });
+                    rect.on('pointerover', () => {
+                        this.highlight(r,c, true);
+                    }
+                    );
+                    rect.on('pointerout', () => {
+                        this.highlight(r,c, false);
                     });
                     row.push(rect);
                 }
@@ -154,14 +161,30 @@ export default class GameScene extends Phaser.Scene {
         }
 
 
+        highlight(r, c, on){
+            const color = on ? 0x38bdf8 : 0x64748b;
+            this.cells[r][c].setStrokeStyle(2, color);
+            const dir = [[1,0],[-1,0],[0,1],[0,-1]];
+            for (const [dr, dc] of dir){
+                const nr = r + dr;
+                const nc = c + dc;
+                if (nr >= 0 && nr < this.size && nc >= 0 && nc < this.size){
+                    this.cells[nr][nc].setStrokeStyle(on ? 3 : 2, color);
+                }
+            }
+        }
+
+
+
     setupLevel(){
         this.moves = 0;
         this.solved = false;
+        this.maxMoves = Math.max( 20, this.level * 8 + 6);
         this.movesText.setText(`Moves: ${this.moves}/${this.maxMoves}`);
         this.levelText.setText(`Level: ${this.level}`);
 
         this.grid = Array.from({length: this.size}, ()=> Array(this.size).fill(1));
-        const scrambled = Math.min(3 + this.level * 2, 15);
+        const scrambled = Math.min(2 + this.level , 8);
         for (let i = 0; i<scrambled; i++){
             // phaser is pretty cooooll gng
             const r = Phaser.Math.Between(0, this.size - 1);
