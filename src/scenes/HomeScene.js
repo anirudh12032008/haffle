@@ -13,7 +13,7 @@ export default class HomeScene extends Phaser.Scene {
             this.registry.set('sfxEnabled', true);
         }
         this.bgGrid = this.add.tileSprite(0, 0, width, height, 'grid-tile').setOrigin(0, 0);
-        const emblem = this.add.image(width/2, 118, 'emblem');
+        const emblem = this.add.image(width/2, 118, 'emblem2');
 
 
         // trying smth here for animation
@@ -29,20 +29,20 @@ export default class HomeScene extends Phaser.Scene {
 
 
         // title and text
-        this.add.text(width/2, 165, 'HAFFLE', {
-            fontFamily: 'Arial',
+        this.add.text(width/2, 225, 'HAFFLE', {
+            fontFamily: 'monospace',
             fontSize: '64px',
             color: '#38bdf8',
         }).setOrigin(0.5);
-        this.add.text(width/2,250, 'A game of wits', {
-            fontFamily: 'Arial',
+        this.add.text(width/2,280, 'A game of wits', {
+            fontFamily: 'monospace',
             fontSize: '24px',
             color: '#ffffff',
         }).setOrigin(0.5);
 
 
         // btns
-        this.createMenuButton(width/2, 400, 'Play', () => {
+        this.createMenuButton(width/2, 350, 'Play', () => {
             console.log('Play button clicked');
             this.openOverlay(
                 'Play',
@@ -52,7 +52,7 @@ export default class HomeScene extends Phaser.Scene {
                 'instructions :pf:', null
             );
         });
-        this.createMenuButton(width/2, 500, 'How to Play', () => {
+        this.createMenuButton(width/2, 450, 'How to Play', () => {
             console.log('How to Play button clicked');
             this.openOverlay(
                 'How to Play',
@@ -62,7 +62,7 @@ export default class HomeScene extends Phaser.Scene {
                 'instructions :pf:', null
             );
         });
-        this.createMenuButton(width/2, 600, 'Settings', () => {
+        this.createMenuButton(width/2, 550, 'Settings', () => {
             console.log('Settings button clicked');
             this.openSettings();
         });
@@ -162,10 +162,9 @@ export default class HomeScene extends Phaser.Scene {
             fontStyle: 'bold',
             color: '#cbd5e1',
             align: 'center',
-            wordWrap: { width: 560, useAdvancedWrap: true },
         }).setOrigin(0.5);
 
-        const close = this.createMenuButton(width/2 + (onToggle ? 100 : 0), height/2 + 150, 'Close', () => {
+        const close = this.createMenuButton(width/2 + (onToggle ? 145 : 0), height/2 + 108, 'Close', () => {
             root.destroy();
             this.overlayContainer = null;
         });
@@ -173,7 +172,7 @@ export default class HomeScene extends Phaser.Scene {
         root.add([bd, panel, h, b, close]);
 
         if (onToggle) {
-            const toggle = this.createMenuButton(width/2 - 100, height/2 + 150, 'Toggle SFX', onToggle);
+            const toggle = this.createMenuButton(width/2 - 145, height/2 + 108, 'Toggle SFX', onToggle);
             root.add(toggle);
         }
         

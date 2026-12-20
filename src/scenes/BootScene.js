@@ -8,6 +8,8 @@ export default class BootScene extends Phaser.Scene {
         this.makeGridTileTexture();
         this.makeButtonTexture();
         this.load.image('emblem', 'assets/emblem.png');
+                this.load.image('emblem2', 'assets/emblem2.png');
+
             
     }
     makeGridTileTexture(){
