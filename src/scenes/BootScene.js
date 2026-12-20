@@ -11,7 +11,7 @@ export default class BootScene extends Phaser.Scene {
             
     }
     makeGridTileTexture(){
-        if (this.textures.exists('grid-title')) return;
+        if (this.textures.exists('grid-tile')) return;
         const g = this.make.graphics({x:0, y:0, add:false});
         g.fillStyle(0x090f1d, 0.9);
         g.fillRect(0,0,64,64);

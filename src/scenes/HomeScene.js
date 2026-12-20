@@ -6,7 +6,7 @@ export default class HomeScene extends Phaser.Scene {
     }
     create(){
         const { width, height } = this.scale;
-        this.add.titleSprite(0,0,width, height, 'grid-title').setOrigin(0,0);
+        this.add.tileSprite(0, 0, width, height, 'grid-tile').setOrigin(0, 0);
         this.add.text(width/2, 165, 'HAFFLE', {
             fontFamily: 'Arial',
             fontSize: '64px',
@@ -28,10 +28,10 @@ export default class HomeScene extends Phaser.Scene {
         });
     }
 
-    createMenuButton(x, y, text, callback){
+    createMenuButton(x, y, label, callback){
         const cont = this.add.container(x, y);
         const bg = this.add.image(0, 0, 'btn-frame');
-        const text = this.add.text(0, 0, text, {
+        const text = this.add.text(0, 0, label, {
             fontFamily: 'Arial',
             fontSize: '32px',
             fontStyle: 'bold',
@@ -59,7 +59,7 @@ export default class HomeScene extends Phaser.Scene {
         });
         cont.on('pointerdown', () => {
             cont.setScale(0.95);
-            onClick();
+            callback();
         });
         cont.on('pointerup', () => {
             cont.setScale(1.05);
@@ -67,7 +67,7 @@ export default class HomeScene extends Phaser.Scene {
         return cont;
     }
 
-
+        
 
 
 }
