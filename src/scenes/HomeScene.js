@@ -12,7 +12,6 @@ export default class HomeScene extends Phaser.Scene {
         if( this.registry.get('sfxEnabled')=== undefined){
             this.registry.set('sfxEnabled', true);
         }
-        this.bgGrid = this.add.tileSprite(0, 0, width, height, 'grid-tile').setOrigin(0, 0);
         const emblem = this.add.image(width/2, 118, 'emblem2');
 
 
@@ -85,13 +84,6 @@ export default class HomeScene extends Phaser.Scene {
 
 
 
-
-
-    update(time, delta){
-        const dt = delta * 0.001;
-        this.bgGrid.tilePositionY += 10 * dt;
-        this.bgGrid.tilePositionX += 6 * dt;
-    }
 
 
     createMenuButton(x, y, label, callback){

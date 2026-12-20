@@ -11,6 +11,8 @@ const config = {
     width: 1280,
     height: 720,
     backgroundColor: '#050811',
+    pixelArt: true,
+    roundPixels: true,
     scale: {
         mode: Phaser.Scale.FIT,
         autoCenter: Phaser.Scale.CENTER_BOTH,
