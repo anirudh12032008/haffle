@@ -9,6 +9,7 @@ export default class GameScene extends Phaser.Scene {
         this.cells = [];
         this.moves = 0;
         this.solved = false;
+        this.maxMoves = 20;
     }
 
 
@@ -48,14 +49,6 @@ export default class GameScene extends Phaser.Scene {
                 color: '#f8fafc',
             }).setOrigin(0.5, 0);
             
-            this.setupLevel();
-
-
-
-
-
-
-
             const cellSize = 64;
             const gap = 8;
             const total = this.size * cellSize + (this.size - 1) * gap;
@@ -76,13 +69,13 @@ export default class GameScene extends Phaser.Scene {
                     const rect = this.add.rectangle(x, y, cellSize, cellSize, 0x1e293b).setStrokeStyle(2, 0x38bdf8).setInteractive({useHandCursor: true});
 
                     rect.on('pointerdown', () => {
-                        this.applyCross(r, c);
+                        this.toggleCross(r, c);
                     });
                     row.push(rect);
                 }
                 this.cells.push(row);
             }
-            this.renderBoard();
+            this.setupLevel();
     }
 
 
@@ -117,13 +110,26 @@ export default class GameScene extends Phaser.Scene {
         if (this.solved) return;
         this.applyCross(r, c);
         this.moves++;
-        this.movesText.setText(`MOVES: ${this.moves}`);
+        this.movesText.setText(`MOVES: ${this.moves}/${this.maxMoves}`);
         this.renderBoard();
         if ( this.isSolved()){
             this.solved = true;
             this.showWin();
+            return;
         }
-        }
+
+
+        if (this.moves >= this.maxMoves){
+            this.solved = true;
+            const { width, height} = this.scale;
+            this.add.text(width/2, height - 80, `LOCKOUT - [ RETRY ]`, {
+                fontFamily: 'monospace',
+                fontSize: '24px',
+                color: '#f87171',
+            }).setOrigin(0.5).setInteractive({useHandCursor: true}).on('pointerdown', () => {
+                this.scene.restart();
+            });
+        }}
 
 
         isSolved(){
@@ -151,12 +157,12 @@ export default class GameScene extends Phaser.Scene {
     setupLevel(){
         this.moves = 0;
         this.solved = false;
-        this.movesText.setText(`Moves: 0`);
+        this.movesText.setText(`Moves: ${this.moves}/${this.maxMoves}`);
         this.levelText.setText(`Level: ${this.level}`);
 
         this.grid = Array.from({length: this.size}, ()=> Array(this.size).fill(1));
         const scrambled = Math.min(3 + this.level * 2, 15);
-        for (let i = 0; i<scambled; i++){
+        for (let i = 0; i<scrambled; i++){
             // phaser is pretty cooooll gng
             const r = Phaser.Math.Between(0, this.size - 1);
             const c = Phaser.Math.Between(0, this.size -1);
