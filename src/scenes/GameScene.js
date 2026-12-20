@@ -23,7 +23,7 @@ export default class GameScene extends Phaser.Scene {
                 fontSize: '24px',
                 color: '#f8fafc', 
             });
-            const home = this.add.text(width - 32, 24, 'HOME', {
+            const home = this.add.text(width - 32, 24, '[HOME]', {
                 fontFamily: 'monospace',
                 fontSize: '24px',
                 color: '#38bdf8',
@@ -32,8 +32,7 @@ export default class GameScene extends Phaser.Scene {
                 this.scene.start('HomeScene');
             });
 
-
-            const reset = this.add.text(width - 170, 24, 'RESET', {
+            const reset = this.add.text(width - 170, 24, '[RESET]', {
                 fontFamily: 'monospace',
                 fontSize: '24px',
                 color: '#38bdf8',
@@ -41,8 +40,14 @@ export default class GameScene extends Phaser.Scene {
             reset.on('pointerdown', () => {
                 this.scene.restart();
             });
-            
-
+            const hintBtn = this.add.text(width -310, 24, '[HINT]', {
+                fontFamily: 'monospace',
+                fontSize: '24px',
+                color: '#a78bfa',
+            }).setOrigin(1, 0).setInteractive({useHandCursor: true});
+            hintBtn.on('pointerdown', () => {
+                this.showHint();
+            });
             this.levelText = this.add.text(width/2, 24, `LEVEL: ${this.level}`, {
                 fontFamily: 'monospace',
                 fontSize: '24px',
@@ -116,6 +121,7 @@ export default class GameScene extends Phaser.Scene {
     toggleCross(r, c){
         if (this.solved) return;
         this.applyCross(r, c);
+        this.clearHint();
         this.moves++;
         this.movesText.setText(`MOVES: ${this.moves}/${this.maxMoves}`);
         this.renderBoard();
@@ -176,6 +182,46 @@ export default class GameScene extends Phaser.Scene {
 
 
 
+        showHint(){
+            if (this.solved) return;
+            this.clearHint();
+
+            let tR = -1;
+            let tC = -1;
+
+            for (let r = 0; r<this.size && tR === -1; r++){
+                for ( let c = 0; c<this.size; c++){
+                    if (this.grid[r][c] === 0){
+                        tR = r;
+                        tC = c;
+                        break;
+                    }
+                }
+            }
+
+
+
+
+            if (tR === -1 ) return;
+            const cR = tR < this.size - 1 ? tR + 1 : tR;
+            const cC = tC
+            this.hintCell = {r: cR, c: cC};
+            this.cells[cR][cC].setStrokeStyle(4, 0xa78bfa);
+
+
+        }
+
+        clearHint(){
+            if ( !this.hintCell) return;
+            const { r,c } = this.hintCell;
+            if (this.cells[r] && this.cells[r][c]){
+                this.cells[r][c].setStrokeStyle(2, 0x64748b);
+
+            }
+            this.hintCell = null;
+        }
+
+
     setupLevel(){
         this.moves = 0;
         this.solved = false;
@@ -194,6 +240,6 @@ export default class GameScene extends Phaser.Scene {
         if (this.isSolved()){
             this.applyCross(2,2);
         }
-        this.renderBoard();
+        this.renderBoard(); 
     }
 }
