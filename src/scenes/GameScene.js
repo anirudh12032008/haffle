@@ -4,10 +4,11 @@ export default class GameScene extends Phaser.Scene {
     constructor(){
         super({key: 'GameScene'});
         this.size = 5;
+        this.level = 1;
         this.grid = [];
         this.cells = [];
         this.moves = 0;
-
+        this.solved = false;
     }
 
 
@@ -29,6 +30,25 @@ export default class GameScene extends Phaser.Scene {
             home.on('pointerdown', () => {
                 this.scene.start('HomeScene');
             });
+
+
+            const reset = this.add.text(width - 170, 24, 'RESET', {
+                fontFamily: 'monospace',
+                fontSize: '24px',
+                color: '#38bdf8',
+            }).setOrigin(1, 0).setInteractive({useHandCursor: true});
+            reset.on('pointerdown', () => {
+                this.scene.restart();
+            });
+            
+
+            this.levelText = this.add.text(width/2, 24, `LEVEL: ${this.level}`, {
+                fontFamily: 'monospace',
+                fontSize: '24px',
+                color: '#f8fafc',
+            }).setOrigin(0.5, 0);
+            
+            this.setupLevel();
 
 
 
@@ -56,7 +76,7 @@ export default class GameScene extends Phaser.Scene {
                     const rect = this.add.rectangle(x, y, cellSize, cellSize, 0x1e293b).setStrokeStyle(2, 0x38bdf8).setInteractive({useHandCursor: true});
 
                     rect.on('pointerdown', () => {
-                        this.cross(r, c);
+                        this.applyCross(r, c);
                     });
                     row.push(rect);
                 }
@@ -71,7 +91,8 @@ export default class GameScene extends Phaser.Scene {
 
 
 
-    cross(r,c){
+
+    applyCross(r,c){
         const dir = [[0,0],[1,0],[-1,0],[0,1],[0,-1]];
         for ( const [dr, dc] of dir){
             const nr = r + dr;
@@ -80,9 +101,6 @@ export default class GameScene extends Phaser.Scene {
                 this.grid[nr][nc] = this.grid[nr][nc] ? 0 : 1;
             }
         }
-        this.moves += 1;
-        this.movesText.setText(`Moves: ${this.moves}`);
-        this.renderBoard();
     }
 
     renderBoard(){
@@ -93,5 +111,60 @@ export default class GameScene extends Phaser.Scene {
             }
         }
 
+    }
+
+    toggleCross(r, c){
+        if (this.solved) return;
+        this.applyCross(r, c);
+        this.moves++;
+        this.movesText.setText(`MOVES: ${this.moves}`);
+        this.renderBoard();
+        if ( this.isSolved()){
+            this.solved = true;
+            this.showWin();
+        }
+        }
+
+
+        isSolved(){
+            for (let r = 0; r<this.size; r++){
+                for (let c = 0; c<this.size; c++){
+                    if (this.grid[r][c] !== 1) return false;
+                }
+            }
+            return true;
+        }
+
+        showWin(){
+            const {width, height} = this.scale;
+            this.add.text(width/2, height - 80, `OVERRIDE COMPLETE - [ NEXT LVL ]`, {
+                fontFamily: 'monospace',
+                fontSize: '24px',
+                color: '#4ade80',
+            }).setOrigin(0.5).setInteractive({useHandCursor: true}).on('pointerdown', () => {
+                this.level++;
+                this.scene.restart();   
+            })
+        }
+
+
+    setupLevel(){
+        this.moves = 0;
+        this.solved = false;
+        this.movesText.setText(`Moves: 0`);
+        this.levelText.setText(`Level: ${this.level}`);
+
+        this.grid = Array.from({length: this.size}, ()=> Array(this.size).fill(1));
+        const scrambled = Math.min(3 + this.level * 2, 15);
+        for (let i = 0; i<scambled; i++){
+            // phaser is pretty cooooll gng
+            const r = Phaser.Math.Between(0, this.size - 1);
+            const c = Phaser.Math.Between(0, this.size -1);
+            this.applyCross(r,c);
+        }
+        if (this.isSolved()){
+            this.applyCross(2,2);
+        }
+        this.renderBoard();
     }
 }
